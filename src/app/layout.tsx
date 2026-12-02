@@ -84,6 +84,11 @@ const dadosEstruturados = {
         addressRegion: site.endereco.estado,
         addressCountry: "BR",
       },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: site.endereco.latitude,
+        longitude: site.endereco.longitude,
+      },
       maximumAttendeeCapacity: site.capacidade.dia,
       contactPoint: {
         "@type": "ContactPoint",

@@ -15,6 +15,11 @@ export const site = {
     estado: "SP",
     // Texto usado no mapa e no botão de rota. O nome ajuda o Google a achar o ponto exato.
     busca: "Recanto Vó Tereza, Rua Ayub Abib Riskallah, 38 - Sebandilha, Mairinque - SP",
+    // Ponto exato do Recanto no Google Maps (enviado pelo cliente em 02/12/2026).
+    latitude: -23.5964422,
+    longitude: -47.2259424,
+    mapsUrl:
+      "https://www.google.com/maps/place/Recanto+V%C3%B3+Tereza/@-23.5964422,-47.2259424,664m/data=!3m2!1e3!4b1!4m6!3m5!1s0x94cf711b417067eb:0x5ad5ec1bdaec992b!8m2!3d-23.5964422!4d-47.2259424!16s%2Fg%2F11zzb3qwnz?hl=pt-BR",
   },
 
   capacidade: {
@@ -44,7 +49,8 @@ export const site = {
   siteUrl: "https://tiagosantoro-web.github.io/recanto-vovo",
 };
 
-export const linkGoogleMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Recanto Vó Tereza, Mairinque - SP")}`;
+export const linkGoogleMaps = site.endereco.mapsUrl;
+const coordenadas = `${site.endereco.latitude},${site.endereco.longitude}`;
 
 export function linkWhatsapp(mensagem: string = site.mensagens.geral): string {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(mensagem)}`;
@@ -52,5 +58,5 @@ export function linkWhatsapp(mensagem: string = site.mensagens.geral): string {
 
 export const linkInstagram = `https://www.instagram.com/${site.instagram}/`;
 export const enderecoCompleto = `${site.endereco.rua}, ${site.endereco.bairro}, ${site.endereco.cidade} – ${site.endereco.estado}`;
-export const linkRota = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.endereco.busca)}`;
-export const linkMapaEmbutido = `https://maps.google.com/maps?q=${encodeURIComponent(site.endereco.busca)}&z=16&output=embed`;
+export const linkRota = `https://www.google.com/maps/dir/?api=1&destination=${coordenadas}`;
+export const linkMapaEmbutido = `https://maps.google.com/maps?q=${coordenadas}&z=16&output=embed`;
