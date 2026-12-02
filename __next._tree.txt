@@ -3,4 +3,4 @@
 :HL["/recanto-vovo/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/recanto-vovo/_next/static/media/af2db5ff72e9076c-s.p.3q05dvskj5spf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"fOtN8MvLm59dRU5-5AoIL","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"mz_e_316JzPnvE-mCIAP1","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
