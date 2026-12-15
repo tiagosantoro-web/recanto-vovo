@@ -32,11 +32,11 @@ export const fotoRecanto: EspacoDeFoto = {
 };
 
 export const galeria: EspacoDeFoto[] = [
-  { arquivo: "galeria-01", rotulo: "Foto 01 – Fachada e entrada", alt: "Fachada e entrada do Recanto Vó Tereza", clima: "dia" },
-  { arquivo: "galeria-02", rotulo: "Foto 02 – Área externa", alt: "Área externa do Recanto Vó Tereza", clima: "amanhecer" },
-  { arquivo: "galeria-03", rotulo: "Foto 03 – Piscina ou área de lazer", alt: "Área de lazer do Recanto Vó Tereza", clima: "entardecer" },
-  { arquivo: "galeria-04", rotulo: "Foto 04 – Área verde e natureza", alt: "Área verde do Recanto Vó Tereza", clima: "dia" },
-  { arquivo: "galeria-05", rotulo: "Foto 05 – Espaço interno", alt: "Espaço interno do Recanto Vó Tereza", clima: "noite" },
-  { arquivo: "galeria-06", rotulo: "Foto 06 – Quartos e acomodações", alt: "Quartos e acomodações do Recanto Vó Tereza", clima: "entardecer" },
-  { arquivo: "galeria-07", rotulo: "Foto 07 – Outros ambientes", alt: "Outros ambientes do Recanto Vó Tereza", clima: "amanhecer" },
+  { arquivo: "galeria-01", rotulo: "Foto 01 – Salão com churrasqueira e sinuca", alt: "Salão do Recanto Vó Tereza com churrasqueira, forno a lenha, balcão, TV e mesa de sinuca", clima: "noite" },
+  { arquivo: "galeria-02", rotulo: "Foto 02 – Piscina com vista para a serra", alt: "Piscina do Recanto Vó Tereza com o muro de madeira e a serra ao fundo", clima: "amanhecer" },
+  { arquivo: "galeria-03", rotulo: "Foto 03 – Quarto", alt: "Quarto do Recanto Vó Tereza com cama de casal, camas de solteiro e beliches", clima: "entardecer" },
+  { arquivo: "galeria-04", rotulo: "Foto 04 – Mesas para festas", alt: "Mesas com toalhas e arranjos montadas na área externa do Recanto Vó Tereza", clima: "dia" },
+  { arquivo: "galeria-05", rotulo: "Foto 05 – Salão coberto com toldos", alt: "Entrada do salão coberto do Recanto Vó Tereza, com toldos, mesa e sinuca", clima: "noite" },
+  { arquivo: "galeria-06", rotulo: "Foto 06 – Piscina e varanda", alt: "Piscina do Recanto Vó Tereza e a casa com varanda de balaústres", clima: "dia" },
+  { arquivo: "galeria-07", rotulo: "Foto 07 – Vista aérea", alt: "Vista aérea do Recanto Vó Tereza, com a casa e a piscina em meio ao verde", clima: "amanhecer" },
 ];
