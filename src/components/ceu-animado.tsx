@@ -72,13 +72,12 @@ function Sol() {
   );
 }
 
-/** `comFoto`: com a foto real na capa, nuvens e vento saem (pareciam manchas sobre a imagem). */
-export function CeuAnimado({ comFoto = false }: { comFoto?: boolean }) {
+export function CeuAnimado() {
   return (
     <div className="ceu-animado pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
       <Sol />
 
-      {!comFoto && NUVENS.map((n, i) => (
+      {NUVENS.map((n, i) => (
         <div
           key={`n${i}`}
           className="nuvem-passa absolute left-0"
@@ -98,7 +97,7 @@ export function CeuAnimado({ comFoto = false }: { comFoto?: boolean }) {
         </div>
       ))}
 
-      {!comFoto && VENTOS.map((v, i) => (
+      {VENTOS.map((v, i) => (
         <svg
           key={`v${i}`}
           viewBox="0 0 300 30"
