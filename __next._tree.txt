@@ -2,5 +2,6 @@
 :HL["/recanto-vovo/_next/static/media/80099d840e1750ba-s.p.23ep72p29q6zo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/recanto-vovo/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/recanto-vovo/_next/static/media/af2db5ff72e9076c-s.p.3q05dvskj5spf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/recanto-vovo/fotos/capa.webp","image",{"fetchPriority":"high"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"mz_e_316JzPnvE-mCIAP1","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"1HlbdPuCJdXX456liagmi","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
