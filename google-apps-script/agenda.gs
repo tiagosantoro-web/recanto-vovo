@@ -10,12 +10,15 @@
   Para liberar uma data, apague a linha.
 */
 const ABA = "Agenda";
+// Código da planilha (o trecho entre /d/ e /edit no endereço dela). Só é necessário quando o
+// script foi criado fora da planilha; criado por Extensões > Apps Script, pode ficar vazio.
+const PLANILHA_ID = "";
 const FUSO = "America/Sao_Paulo";
 const MESES_A_FRENTE = 18;
 
 /** Cria a aba com cabeçalho e formato de data, se ainda não existir. */
 function aba_() {
-  const planilha = SpreadsheetApp.getActiveSpreadsheet();
+  const planilha = PLANILHA_ID ? SpreadsheetApp.openById(PLANILHA_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let aba = planilha.getSheetByName(ABA);
   if (!aba) {
     aba = planilha.insertSheet(ABA, 0);

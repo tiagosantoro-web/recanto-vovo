@@ -51,7 +51,14 @@ Quem controla a agenda é o dono, por uma planilha do Google na conta dele.
 
 Enquanto `agendaUrl` estiver vazio, o calendário não aparece. Para mostrar ao cliente como vai ficar, abra o site com **`?agenda`** no fim do link. Assim aparece uma demonstração, com datas de exemplo e um aviso.
 
-### Ligar a agenda (uma vez, cerca de 5 minutos, feito na conta Google do dono)
+**Ligada em 15/12/2026.** A planilha "Agenda Recanto Vó Tereza" está na conta Google do Tiago. Para passar a agenda ao cliente, há dois caminhos no Google Planilhas, pelo botão **Compartilhar**:
+
+- **Compartilhar** com ele como **Editor**: os dois passam a editar.
+- **Transferir a propriedade** para ele: a planilha vira dele.
+
+O endereço `/exec` continua o mesmo nos dois casos. O script foi criado fora da planilha e a encontra pelo código guardado em `PLANILHA_ID`.
+
+### Ligar a agenda em outra conta (cerca de 5 minutos)
 
 1. Em [sheets.new](https://sheets.new), crie uma planilha chamada "Agenda Recanto Vó Tereza".
 2. Abra o editor de script:

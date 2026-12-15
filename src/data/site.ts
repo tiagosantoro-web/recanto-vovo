@@ -47,7 +47,7 @@ export const site = {
 
   // Agenda de datas: endereço do app da Web da planilha do dono (google-apps-script/agenda.gs).
   // Vazio = o calendário não aparece. Veja "Agenda de datas" no README.
-  agendaUrl: "",
+  agendaUrl: "https://script.google.com/macros/s/AKfycbyW5BmvlcRrzjl6oYZ4J0AHchi_5zgUNF9Gv2NW71U3eN9I1FhOg96hCJ6Pa8kboc6x/exec",
 
   // Endereço público do site (sem barra no final). Usado no Google e na prévia de links.
   siteUrl: "https://tiagosantoro-web.github.io/recanto-vovo",
