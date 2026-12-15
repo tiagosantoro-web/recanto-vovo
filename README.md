@@ -65,9 +65,9 @@ O endereço `/exec` continua o mesmo nos dois casos. O script foi criado fora da
    1. No menu **Extensões > Apps Script**, apague o que estiver no editor.
    2. Cole o conteúdo de [google-apps-script/agenda.gs](google-apps-script/agenda.gs) e salve.
 3. Crie a aba da agenda:
-   1. No topo do editor, escolha a função **configurar** e clique em **Executar**.
+   1. No topo do editor, escolha a função **montarAgenda** e clique em **Executar**.
    2. Autorize o acesso. Na tela "O Google não verificou este app", clique em **Avançado > Acessar**: o script é dele mesmo.
-   3. A aba **Agenda** aparece na planilha.
+   3. A aba **Agenda** aparece na planilha, com todos os dias.
 4. Publique o script como app da Web:
    1. Clique em **Implantar > Nova implantação**. No ícone de engrenagem, escolha **App da Web**.
    2. Preencha **Executar como: Eu** e **Quem pode acessar: Qualquer pessoa**.
@@ -80,16 +80,22 @@ O endereço `/exec` continua o mesmo nos dois casos. O script foi criado fora da
 
 ### Uso no dia a dia (pelo computador ou pelo app Google Planilhas no celular)
 
-Na aba **Agenda**, cada linha é uma reserva:
+A aba **Agenda** tem **uma linha para cada dia**, de 15/12/2026 até 31/12/2027:
 
-| Data inicial | Data final (opcional) | Anotação (só você vê) |
-|---|---|---|
-| 19/12/2026 | 20/12/2026 | Família Souza, sinal pago |
-| 25/12/2026 | | Aniversário |
+| Data | Dia da semana | Situação | Feriado | Anotação (só você vê) |
+|---|---|---|---|---|
+| 26/12/2026 | sábado | **Reservado** | | Família Souza, sinal pago |
+| 27/12/2026 | domingo | Disponível | | |
 
-- **Reservar:** escreva a data inicial e, se for mais de um dia, a data final.
-- **Liberar uma data:** apague a linha.
+- **Reservar:** na coluna **Situação**, escolha **Reservado** na setinha. A célula fica vermelha.
+- **Liberar:** volte para **Disponível**. A célula fica verde.
+- As colunas Data, Dia da semana e Feriado mostram um aviso se alguém tentar editá-las, para evitar apagar sem querer.
 - O site atualiza sozinho, sem publicar nada. Quem já está com a página aberta vê a mudança em até 1 minuto.
+
+**Para estender a agenda** (por exemplo, incluir 2028):
+
+1. No Apps Script, mude `AGENDA_ATE` e acrescente os feriados em `FERIADOS`.
+2. Rode a função **montarAgenda**. Ela mantém tudo o que já foi marcado.
 
 Se o script for alterado, vá em **Implantar > Gerenciar implantações**, edite a implantação e escolha **Nova versão**. Assim o endereço `/exec` continua o mesmo.
 
