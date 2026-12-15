@@ -50,7 +50,7 @@ export const site = {
   agendaUrl: "https://script.google.com/macros/s/AKfycbyW5BmvlcRrzjl6oYZ4J0AHchi_5zgUNF9Gv2NW71U3eN9I1FhOg96hCJ6Pa8kboc6x/exec",
 
   // Endereço público do site (sem barra no final). Usado no Google e na prévia de links.
-  siteUrl: "https://tiagosantoro-web.github.io/recanto-vovo",
+  siteUrl: "https://recantovotereza.netlify.app",
 };
 
 export const linkGoogleMaps = site.endereco.mapsUrl;
