@@ -2,6 +2,7 @@
 
 import { useId, useState, useSyncExternalStore } from "react";
 import { linkWhatsapp, site } from "@/data/site";
+import { useAgenda } from "@/lib/agenda";
 import { dataCompleta, diaCurto, hojeSP, somarDias } from "@/lib/datas";
 import { MoonIcon, SunIcon, WhatsappIcon } from "./icons";
 
@@ -40,6 +41,14 @@ export function ConsultaDatas({ className = "" }: { className?: string }) {
   const total = Math.min(pessoas, maximo);
   const saidaMinima = chegada ? somarDias(chegada, 1) : hoje;
   const saidaValida = saida && chegada && saida > chegada ? saida : "";
+
+  // Avisa se o período escolhido bate com uma data já reservada na agenda.
+  const { pronta, reservadas } = useAgenda();
+  let ocupado = "";
+  if (pronta && chegada) {
+    const ultimo = tipo === "pernoite" && saidaValida ? saidaValida : chegada;
+    for (let dia = chegada; dia <= ultimo && !ocupado; dia = somarDias(dia, 1)) if (reservadas.has(dia)) ocupado = dia;
+  }
 
   const rotulo = "mb-1.5 block text-[0.68rem] font-bold tracking-[0.16em] text-muted uppercase";
   const campo =
@@ -139,6 +148,12 @@ export function ConsultaDatas({ className = "" }: { className?: string }) {
           </button>
         </div>
       </div>
+
+      {ocupado ? (
+        <p className="mt-4 rounded-xl bg-[#fbe3e3] px-3 py-2.5 text-sm font-semibold text-[#a3302f]" role="status">
+          {diaCurto(ocupado)} já está reservado. Escolha outra data ou consulte a agenda.
+        </p>
+      ) : null}
 
       <a
         href={linkWhatsapp(mensagem(tipo, chegada, saidaValida, total))}

@@ -1,4 +1,5 @@
 import { CeuAnimado } from "@/components/ceu-animado";
+import { SecaoAgenda } from "@/components/secao-agenda";
 import { ConsultaDatas } from "@/components/consulta-datas";
 import { ProximosFeriados } from "@/components/feriados";
 import { Foto } from "@/components/foto";
@@ -378,6 +379,9 @@ export default function Home() {
             </Reveal>
           </div>
         </section>
+
+        {/* Agenda: calendário de datas livres (planilha do dono ou ?agenda para demonstração) */}
+        <SecaoAgenda />
 
         {/* Próximos feriados */}
         <section id="feriados" aria-labelledby="feriados-titulo" className="py-20 sm:py-28">

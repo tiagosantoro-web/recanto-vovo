@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { linkWhatsapp, site } from "@/data/site";
 import { CloseIcon, MenuIcon, WhatsappIcon } from "./icons";
 import { Logo } from "./logo";
+import { useMostrarAgenda } from "./secao-agenda";
 
 const LINKS = [
   { href: "#recanto", rotulo: "O Recanto" },
@@ -18,6 +19,9 @@ const LINKS = [
 export function Header() {
   const [rolou, setRolou] = useState(false);
   const [aberto, setAberto] = useState(false);
+  // "Agenda" entra no menu só quando o calendário aparece.
+  const agenda = useMostrarAgenda();
+  const links = agenda ? [...LINKS.slice(0, 3), { href: "#agenda", rotulo: "Agenda" }, ...LINKS.slice(3)] : LINKS;
 
   useEffect(() => {
     const aoRolar = () => setRolou(window.scrollY > 40);
@@ -48,7 +52,7 @@ export function Header() {
 
         <nav aria-label="Seções do site" className="hidden lg:block">
           <ul className="flex items-center gap-7">
-            {LINKS.map((link) => (
+            {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
@@ -89,7 +93,7 @@ export function Header() {
       {aberto ? (
         <nav id="menu-celular" aria-label="Seções do site" className="border-t border-line bg-white px-5 pb-6 lg:hidden">
           <ul className="divide-y divide-line">
-            {LINKS.map((link) => (
+            {links.map((link) => (
               <li key={link.href}>
                 <a href={link.href} onClick={() => setAberto(false)} className="flex min-h-13 items-center text-base font-semibold text-forest">
                   {link.rotulo}

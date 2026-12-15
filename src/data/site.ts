@@ -45,6 +45,10 @@ export const site = {
   // Distância aproximada até a capital (Mairinque fica a cerca de 70 km de São Paulo).
   distanciaSP: "cerca de 70 km de São Paulo",
 
+  // Agenda de datas: endereço do app da Web da planilha do dono (google-apps-script/agenda.gs).
+  // Vazio = o calendário não aparece. Veja "Agenda de datas" no README.
+  agendaUrl: "",
+
   // Endereço público do site (sem barra no final). Usado no Google e na prévia de links.
   siteUrl: "https://tiagosantoro-web.github.io/recanto-vovo",
 };

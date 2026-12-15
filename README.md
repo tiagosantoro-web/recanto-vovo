@@ -32,9 +32,59 @@ No celular, depois da capa, uma barra fixa embaixo mostra "Consultar datas" e o 
 | Nome, descrição, endereço, capacidade, WhatsApp, Instagram, mensagens prontas, nota do Google, distância | [src/data/site.ts](src/data/site.ts) |
 | Lista dos espaços de foto (nomes dos arquivos e legendas) | [src/data/fotos.ts](src/data/fotos.ts) |
 | Próximos feriados | [src/data/feriados.ts](src/data/feriados.ts) |
+| Agenda de datas (calendário) | Planilha do dono; endereço em `agendaUrl` no [src/data/site.ts](src/data/site.ts) |
 | Textos e seções | [src/app/page.tsx](src/app/page.tsx) |
 | Cores e fontes | [src/app/globals.css](src/app/globals.css) |
 | Logotipo | [src/components/logo.tsx](src/components/logo.tsx) e [src/app/icon.svg](src/app/icon.svg) (ícone da aba) |
+
+## Agenda de datas
+
+O calendário da seção **Agenda** mostra os dias livres e reservados. Os mesmos dados alimentam outros dois pontos do site:
+
+- os selos **Livre / Reservado** nos próximos feriados;
+- o aviso no cartão "Consulte sua data" quando o visitante escolhe um dia ocupado.
+
+Quem controla a agenda é o dono, por uma planilha do Google na conta dele.
+
+- **Só ele edita:** a planilha não é compartilhada com ninguém.
+- **O site só lê:** ele recebe apenas a lista de dias ocupados. A coluna de anotações nunca sai da planilha.
+
+Enquanto `agendaUrl` estiver vazio, o calendário não aparece. Para mostrar ao cliente como vai ficar, abra o site com **`?agenda`** no fim do link. Assim aparece uma demonstração, com datas de exemplo e um aviso.
+
+### Ligar a agenda (uma vez, cerca de 5 minutos, feito na conta Google do dono)
+
+1. Em [sheets.new](https://sheets.new), crie uma planilha chamada "Agenda Recanto Vó Tereza".
+2. Abra o editor de script:
+   1. No menu **Extensões > Apps Script**, apague o que estiver no editor.
+   2. Cole o conteúdo de [google-apps-script/agenda.gs](google-apps-script/agenda.gs) e salve.
+3. Crie a aba da agenda:
+   1. No topo do editor, escolha a função **configurar** e clique em **Executar**.
+   2. Autorize o acesso. Na tela "O Google não verificou este app", clique em **Avançado > Acessar**: o script é dele mesmo.
+   3. A aba **Agenda** aparece na planilha.
+4. Publique o script como app da Web:
+   1. Clique em **Implantar > Nova implantação**. No ícone de engrenagem, escolha **App da Web**.
+   2. Preencha **Executar como: Eu** e **Quem pode acessar: Qualquer pessoa**.
+   3. Clique em **Implantar** e copie o endereço que termina em `/exec`.
+5. Ligue o site:
+   1. Cole o endereço em `agendaUrl`, no [src/data/site.ts](src/data/site.ts).
+   2. Gere e publique o site de novo.
+
+"Qualquer pessoa" vale só para **ler a lista de datas** pelo endereço `/exec`. Para editar, é preciso ter acesso à planilha, e só o dono tem.
+
+### Uso no dia a dia (pelo computador ou pelo app Google Planilhas no celular)
+
+Na aba **Agenda**, cada linha é uma reserva:
+
+| Data inicial | Data final (opcional) | Anotação (só você vê) |
+|---|---|---|
+| 19/12/2026 | 20/12/2026 | Família Souza, sinal pago |
+| 25/12/2026 | | Aniversário |
+
+- **Reservar:** escreva a data inicial e, se for mais de um dia, a data final.
+- **Liberar uma data:** apague a linha.
+- O site atualiza sozinho, sem publicar nada. Quem já está com a página aberta vê a mudança em até 1 minuto.
+
+Se o script for alterado, vá em **Implantar > Gerenciar implantações**, edite a implantação e escolha **Nova versão**. Assim o endereço `/exec` continua o mesmo.
 
 ## Como colocar as fotos reais
 

@@ -3,7 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { feriados } from "@/data/feriados";
 import { linkWhatsapp } from "@/data/site";
-import { dataCompleta, diaCurto, diasEntre, hojeSP } from "@/lib/datas";
+import { useAgenda } from "@/lib/agenda";
+import { dataCompleta, diaCurto, diasEntre, hojeSP, somarDias } from "@/lib/datas";
 import { ArrowRightIcon, CalendarIcon } from "./icons";
 
 const semInscricao = () => () => {};
@@ -14,6 +15,16 @@ export function ProximosFeriados() {
   // Antes de o navegador saber a data de hoje, usa a data em que o site foi gerado.
   const hoje = useSyncExternalStore(semInscricao, hojeSP, () => "2026-11-23");
   const proximos = feriados.filter((feriado) => feriado.ate >= hoje).slice(0, QUANTOS);
+  const { pronta, reservadas } = useAgenda();
+
+  /** Situação do feriado na agenda: todo livre, todo reservado ou em parte. */
+  function situacao(de: string, ate: string): "livre" | "reservado" | "parcial" | null {
+    if (!pronta) return null;
+    let ocupados = 0;
+    let total = 0;
+    for (let dia = de; dia <= ate; dia = somarDias(dia, 1), total++) if (reservadas.has(dia)) ocupados++;
+    return ocupados === 0 ? "livre" : ocupados === total ? "reservado" : "parcial";
+  }
   if (!proximos.length) return null;
 
   return (
@@ -21,6 +32,7 @@ export function ProximosFeriados() {
       {proximos.map((feriado, indice) => {
         const dias = diasEntre(feriado.de, feriado.ate);
         const periodo = dias > 1 ? `${diaCurto(feriado.de)} a ${diaCurto(feriado.ate)}` : diaCurto(feriado.de);
+        const status = situacao(feriado.de, feriado.ate);
         const texto = `Olá! Vim pelo site do Recanto Vó Tereza e gostaria de consultar a disponibilidade para o feriado de ${feriado.nome} (${dataCompleta(feriado.de)}${dias > 1 ? ` a ${dataCompleta(feriado.ate)}` : ""}).`;
         return (
           <li key={`${feriado.nome}-${feriado.data}`}>
@@ -50,6 +62,15 @@ export function ProximosFeriados() {
                       className={`rounded-full px-2 py-0.5 text-[0.62rem] font-bold tracking-[0.1em] uppercase ${indice === 0 ? "bg-sky/25 text-white" : "bg-sage text-leaf"}`}
                     >
                       Feriadão · {dias} dias
+                    </span>
+                  ) : null}
+                  {status ? (
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[0.62rem] font-bold tracking-[0.1em] uppercase ${
+                        status === "livre" ? "bg-[#e2f5e9] text-[#14663a]" : status === "reservado" ? "bg-[#fbe3e3] text-[#a3302f]" : "bg-[#fdf0d5] text-[#8a5a00]"
+                      }`}
+                    >
+                      {status === "livre" ? "Livre" : status === "reservado" ? "Reservado" : "Parcialmente reservado"}
                     </span>
                   ) : null}
                 </span>
